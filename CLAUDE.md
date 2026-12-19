@@ -373,6 +373,9 @@ When formatting terminal output with columns or boxes:
 
 - 166 tests across 9 test files (all passing)
 - Run with: `uv run python -m pytest -v`
+- While developing, run the quick core, `uv run pytest -m "not slow"`. A test
+  taking a second or more carries `@pytest.mark.slow`; run the full suite before
+  a pull request (CI and `uvup-all.sh` always do).
 - Also run in CI on every push to main and every pull request (`.github/workflows/tests.yml`)
 - Test modules:
   - `test_structure.py` - Directory and file structure validation
