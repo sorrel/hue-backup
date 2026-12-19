@@ -9,6 +9,7 @@ from pathlib import Path
 
 import click
 from core.config import CONFIG_FILE
+from core.spacing import spaced_output
 from models.utils import similarity_score
 
 
@@ -22,6 +23,11 @@ class CommandSection:
 
 class ColouredGroup(click.Group):
     """Custom Group class that adds colour to help output and suggests similar commands."""
+
+    def main(self, *args, **kwargs):
+        """Run the command with a blank line before and after its output (see spacing.py)."""
+        with spaced_output():
+            return super().main(*args, **kwargs)
 
     def resolve_command(self, ctx, args):
         """Resolve command with suggestions for typos."""
