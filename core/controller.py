@@ -321,7 +321,7 @@ class HueController:
 
                 if not credentials:
                     click.echo("Error: Could not obtain authentication credentials.")
-                    click.echo("Run 'uv run python hue_backup.py configure' for interactive setup.")
+                    click.echo("Run 'uv run hue configure' for interactive setup.")
                     return False
 
                 self.bridge_ip = credentials['bridge_ip']

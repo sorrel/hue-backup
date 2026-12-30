@@ -17,8 +17,8 @@ def power_command(light_name: str, on: bool):
 
     \b
     Examples:
-      uv run python hue_backup.py power "Bedroom" --on
-      uv run python hue_backup.py power "Bedroom" --off
+      hue power "Bedroom" --on
+      hue power "Bedroom" --off
     """
     controller = get_controller()
     if not controller:
@@ -46,8 +46,8 @@ def brightness_command(light_name: str, brightness: int):
 
     \b
     Examples:
-      uv run python hue_backup.py brightness "Bedroom" 200
-      uv run python hue_backup.py brightness "Bedroom" 50
+      hue brightness "Bedroom" 200
+      hue brightness "Bedroom" 50
     """
     controller = get_controller()
     if not controller:
@@ -76,9 +76,9 @@ def colour_command(light_name: str, hue: int | None, sat: int | None, ct: int | 
 
     \b
     Examples:
-      uv run python hue_backup.py colour "Bedroom" -u 10000 -s 254
-      uv run python hue_backup.py colour "Bedroom" --ct 300
-      uv run python hue_backup.py colour "Bedroom" -t 400
+      hue colour "Bedroom" -u 10000 -s 254
+      hue colour "Bedroom" --ct 300
+      hue colour "Bedroom" -t 400
     """
     controller = get_controller()
     if not controller:
@@ -140,19 +140,19 @@ def auto_dynamic_command(room: str, set: str, scene: str, yes: bool, auto_reload
     \b
     Examples:
       # View all auto-dynamic settings
-      uv run python hue_backup.py auto-dynamic
+      hue auto-dynamic
 
       # View auto-dynamic settings for Living room
-      uv run python hue_backup.py auto-dynamic -r "Living"
+      hue auto-dynamic -r "Living"
 
       # Disable auto-dynamic for all Living room scenes
-      uv run python hue_backup.py auto-dynamic -r "Living" --set off
+      hue auto-dynamic -r "Living" --set off
 
       # Enable auto-dynamic for a specific scene
-      uv run python hue_backup.py auto-dynamic -s "Golden star" --set on
+      hue auto-dynamic -s "Golden star" --set on
 
       # Disable auto-dynamic for all scenes (careful!)
-      uv run python hue_backup.py auto-dynamic --set off
+      hue auto-dynamic --set off
     """
     # Use cache for reading, but connect to bridge for writing
     cache_controller = get_cache_controller(auto_reload)

@@ -19,19 +19,19 @@ def locations_command(lights, scenes, room):
     \b
     Examples:
       # List all rooms and zones
-      uv run python hue_backup.py locations
+      hue locations
 
       # Show rooms/zones with their lights
-      uv run python hue_backup.py locations --lights
+      hue locations --lights
 
       # Show rooms/zones with their scenes
-      uv run python hue_backup.py locations --scenes
+      hue locations --scenes
 
       # Show everything for a specific location
-      uv run python hue_backup.py locations --lights --scenes -r "Christmas"
+      hue locations --lights --scenes -r "Christmas"
 
       # Filter by name
-      uv run python hue_backup.py locations -r "lounge"
+      hue locations -r "lounge"
     """
     controller = HueController(use_cache=True)
     if not controller.connect():

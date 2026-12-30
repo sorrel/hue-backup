@@ -23,8 +23,8 @@ def plugs_command(room: str, auto_reload: bool):
 
     \b
     Examples:
-      uv run python hue_backup.py plugs              # All plugs
-      uv run python hue_backup.py plugs -r lounge    # Only lounge plugs
+      hue plugs              # All plugs
+      hue plugs -r lounge    # Only lounge plugs
     """
     cache_controller = get_cache_controller(auto_reload)
     if not cache_controller:
@@ -190,8 +190,8 @@ def lights_command(room: str, auto_reload: bool):
 
     \b
     Examples:
-      uv run python hue_backup.py lights              # All lights
-      uv run python hue_backup.py lights -r lounge    # Only lounge lights
+      hue lights              # All lights
+      hue lights -r lounge    # Only lounge lights
     """
     cache_controller = get_cache_controller(auto_reload)
     if not cache_controller:
@@ -376,8 +376,8 @@ def other_command(room: str, auto_reload: bool):
 
     \b
     Examples:
-      uv run python hue_backup.py other              # All other devices
-      uv run python hue_backup.py other -r hallway   # Filter by room
+      hue other              # All other devices
+      hue other -r hallway   # Filter by room
     """
     cache_controller = get_cache_controller(auto_reload)
     if not cache_controller:
@@ -502,8 +502,8 @@ def all_devices_command(room: str, auto_reload: bool):
 
     \b
     Examples:
-      uv run python hue_backup.py all              # All devices
-      uv run python hue_backup.py all -r living    # Only living room devices
+      hue all              # All devices
+      hue all -r living    # Only living room devices
     """
     total_devices = f"Total devices"
     cache_controller = get_cache_controller(auto_reload)

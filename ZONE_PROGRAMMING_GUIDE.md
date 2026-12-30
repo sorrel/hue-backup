@@ -36,7 +36,7 @@ The command handles both formats and creates/updates the appropriate structure.
 Programme a dial to control only zone lights:
 
 ```bash
-uv run python hue_backup.py program-zone-switch \
+hue program-zone-switch \
   "Combined lounge" "The Sparkles" \
   -b 1 -b 2 \
   --scenes "CL01,CL14,CL12,Relax,Nightlight,CL16,CL15,CL13" \
@@ -48,7 +48,7 @@ uv run python hue_backup.py program-zone-switch \
 Programme button 2 to exclude specific lights:
 
 ```bash
-uv run python hue_backup.py program-zone-switch \
+hue program-zone-switch \
   "Combined lounge" "The Sparkles" \
   -b 1 -b 2 \
   --scenes "CL01,CL14,CL12,Relax,Nightlight,CL16,CL15,CL13" \
@@ -61,7 +61,7 @@ uv run python hue_backup.py program-zone-switch \
 Preview what will be created without making changes:
 
 ```bash
-uv run python hue_backup.py program-zone-switch \
+hue program-zone-switch \
   "Combined lounge" "The Sparkles" \
   -b 1 -b 2 \
   --scenes "CL01,CL14,CL12,Relax,Nightlight" \
@@ -140,7 +140,7 @@ Before using on the physical dial:
 2. ✅ Check scene count is correct
 3. ✅ Verify zone light filtering
 4. ✅ Confirm exclusions are applied
-5. ✅ Back up the room first: `uv run python hue_backup.py save-room "Room Name"`
+5. ✅ Back up the room first: `hue save-room "Room Name"`
 6. ✅ Execute the command
 7. ✅ Verify scenes with `scenes` command
 8. ✅ Test on physical dial
@@ -151,20 +151,20 @@ If something goes wrong:
 
 ```bash
 # Restore from backup
-uv run python hue_backup.py restore-room "Living room" -y
+hue restore-room "Living room" -y
 
 # Or restore from specific file
-uv run python hue_backup.py restore-room saved-rooms/2025-12-19_13-25_Living_room.json -y
+hue restore-room saved-rooms/2025-12-19_13-25_Living_room.json -y
 ```
 
 ## Example Session
 
 ```bash
 # 1. Back up current state
-uv run python hue_backup.py save-room "Living room"
+hue save-room "Living room"
 
 # 2. Preview the changes
-uv run python hue_backup.py program-zone-switch \
+hue program-zone-switch \
   "Combined lounge" "The Sparkles" \
   -b 1 -b 2 \
   --scenes "CL01,CL14,CL12,Relax,Nightlight,CL16,CL15,CL13" \
@@ -172,7 +172,7 @@ uv run python hue_backup.py program-zone-switch \
   --dry-run
 
 # 3. Execute
-uv run python hue_backup.py program-zone-switch \
+hue program-zone-switch \
   "Combined lounge" "The Sparkles" \
   -b 1 -b 2 \
   --scenes "CL01,CL14,CL12,Relax,Nightlight,CL16,CL15,CL13" \
@@ -180,14 +180,14 @@ uv run python hue_backup.py program-zone-switch \
   -y
 
 # 4. Verify scenes were created
-uv run python hue_backup.py reload
-uv run python hue_backup.py scenes | grep lounge
+hue reload
+hue scenes | grep lounge
 
 # 5. Test the dial!
 # Button 1: Should control all 5 Combined lounge lights
 # Button 2: Should control same lights but Back lights stay OFF
 
 # 6. If needed, restore
-# uv run python hue_backup.py restore-room "Living" -y
+# hue restore-room "Living" -y
 ```
 

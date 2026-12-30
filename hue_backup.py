@@ -89,8 +89,8 @@ def install_completion_command(shell):
 
     \b
     Examples:
-      uv run python hue_backup.py install-completion        # Auto-detect shell
-      uv run python hue_backup.py install-completion --shell zsh
+      uv run hue install-completion        # Auto-detect shell
+      uv run hue install-completion --shell zsh
 
     \b
     After installation:

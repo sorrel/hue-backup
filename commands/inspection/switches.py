@@ -32,8 +32,8 @@ def switches_command(room: str, auto_reload: bool):
 
     \b
     Examples:
-      uv run python hue_backup.py switches              # All switches
-      uv run python hue_backup.py switches -r living    # Only living room switches
+      hue switches              # All switches
+      hue switches -r living    # Only living room switches
     """
     cache_controller = get_cache_controller(auto_reload)
     if not cache_controller:
@@ -177,9 +177,9 @@ def button_data_command(room: str, auto_reload: bool):
 
     \b
     Examples:
-      uv run python hue_backup.py button-data              # Show all wall controls
-      uv run python hue_backup.py button-data -r lounge    # Only lounge controls
-      uv run python hue_backup.py button-data -r bed       # All bedroom controls
+      hue button-data              # Show all wall controls
+      hue button-data -r lounge    # Only lounge controls
+      hue button-data -r bed       # All bedroom controls
     """
     cache_controller = get_cache_controller(auto_reload)
     if not cache_controller:
@@ -384,9 +384,9 @@ def switch_status_command(table: bool, room: str, auto_reload: bool):
 
     \b
     Examples:
-      uv run python hue_backup.py switch-status          # Box format, all switches
-      uv run python hue_backup.py switch-status -t       # Table format
-      uv run python hue_backup.py switch-status -r lounge  # Only lounge switches
+      hue switch-status          # Box format, all switches
+      hue switch-status -t       # Table format
+      hue switch-status -r lounge  # Only lounge switches
     """
     cache_controller = get_cache_controller(auto_reload)
     if not cache_controller:
@@ -633,9 +633,9 @@ def switch_info_command(sensor_id: str, room: str, auto_reload: bool):
 
     \b
     Examples:
-      uv run python hue_backup.py switch-info 2           # Info for sensor ID 2
-      uv run python hue_backup.py switch-info office      # Fuzzy match on name/room
-      uv run python hue_backup.py switch-info -r lounge   # All lounge switches
+      hue switch-info 2           # Info for sensor ID 2
+      hue switch-info office      # Fuzzy match on name/room
+      hue switch-info -r lounge   # All lounge switches
     """
     # Validate arguments
     if not sensor_id and not room:

@@ -19,7 +19,7 @@ def map_command(sensor_id: str, button_event: int, scene_id: str):
 
     \b
     Examples:
-      uv run python hue_backup.py map 2 1002 abc123
+      hue map 2 1002 abc123
       This maps button event 1002 on sensor 2 to scene abc123.
 
     \b
@@ -187,30 +187,30 @@ def program_button_command(switch_name, button_number, scenes, time_based, slot,
     \b
     Examples:
       # Scene cycle
-      uv run python hue_backup.py program-button "Office dimmer" 1 \\
+      hue program-button "Office dimmer" 1 \\
         --scenes "Read,Concentrate,Relax"
 
       # Time-based schedule (custom slots)
-      uv run python hue_backup.py program-button "Living dimmer" 1 --time-based \\
+      hue program-button "Living dimmer" 1 --time-based \\
         --slot 07:00="Morning" --slot 17:00="Evening" --slot 23:00="Night"
 
       # Time-based schedule (default: 07:00=Energise, 10:00=Concentrate, 17:00=Read, 20:00=Relax, 23:00=Nightlight)
-      uv run python hue_backup.py program-button "Living dimmer" 1 --time-based
+      hue program-button "Living dimmer" 1 --time-based
 
       # Single scene
-      uv run python hue_backup.py program-button "Bedroom dimmer" 4 \\
+      hue program-button "Bedroom dimmer" 4 \\
         --scene "Relax"
 
       # Dimming actions (--dim-up/--dim-down are optional, auto-detected for buttons 2/3)
-      uv run python hue_backup.py program-button "Office dimmer" 2
-      uv run python hue_backup.py program-button "Office dimmer" 3
+      hue program-button "Office dimmer" 2
+      hue program-button "Office dimmer" 3
 
       # Dimming with zone control (change which lights the dim buttons control)
-      uv run python hue_backup.py program-button "Office dimmer" 2 --where "Upstairs"
-      uv run python hue_backup.py program-button "Office dimmer" 3 --where "Upstairs"
+      hue program-button "Office dimmer" 2 --where "Upstairs"
+      hue program-button "Office dimmer" 3 --where "Upstairs"
 
       # Long press
-      uv run python hue_backup.py program-button "Office dimmer" 1 \\
+      hue program-button "Office dimmer" 1 \\
         --scenes "Read,Relax" --long-press "All Off"
     """
     from models.button_config import (

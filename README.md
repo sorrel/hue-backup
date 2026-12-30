@@ -15,16 +15,16 @@ Note: this was written for CLI use on a Mac; it is untested on other systems.
 uv sync --extra dev
 
 # First-time setup (discovers bridge, creates API token)
-uv run python hue_backup.py configure
+uv run hue configure
 
 # Check your switches
-uv run python hue_backup.py switch-status
+uv run hue switch-status
 
 # See what's programmed into wall controls
-uv run python hue_backup.py button-data
+uv run hue button-data
 
 # Programme a button
-uv run python hue_backup.py program-button "<switch name>" 1 --scenes "Read,Relax"
+uv run hue program-button "<switch name>" 1 --scenes "Read,Relax"
 ```
 
 ---
@@ -33,10 +33,10 @@ uv run python hue_backup.py program-button "<switch name>" 1 --scenes "Read,Rela
 >
 > Get command and option auto-completion in your shell:
 > ```bash
-> uv run python hue_backup.py install-completion
+> uv run hue install-completion
 > source ~/.zshrc  # or ~/.bashrc for bash
 > ```
-> This creates a convenient `hue` command that works from any directory, so instead of typing `uv run python hue_backup.py`, you can just type:
+> This creates a convenient `hue` command that works from any directory, so instead of typing `uv run hue`, you can just type:
 > ```bash
 > hue button-data
 > hue switch-status
@@ -179,7 +179,7 @@ Credentials are managed via **1Password Environments** for maximum security.
 
 1. **Create API credentials** (first time only):
    ```bash
-   uv run python hue_backup.py configure
+   uv run hue configure
    ```
    This discovers your bridge, guides you through link button auth, and displays credentials.
 
@@ -196,7 +196,7 @@ Credentials are managed via **1Password Environments** for maximum security.
 
 3. **Test connection:**
    ```bash
-   uv run python hue_backup.py setup
+   uv run hue setup
    ```
 
 ### Why 1Password Environments?
@@ -230,13 +230,13 @@ Example workflow with Claude Code:
 
 ```bash
 # "What scenes are on my living room dimmer?"
-uv run python hue_backup.py button-data -r "Living"
+hue button-data -r "Living"
 
 # "Save the current bedroom setup"
-uv run python hue_backup.py save-room "Bedroom"
+hue save-room "Bedroom"
 
 # "What changed since I saved it?"
-uv run python hue_backup.py diff-room "Bedroom"
+hue diff-room "Bedroom"
 ```
 
 ## Project Structure
@@ -345,13 +345,13 @@ Battery data is:
 
 **Can't connect?**
 ```bash
-uv run python hue_backup.py setup  # Shows auth status
-uv run python hue_backup.py configure --reconfigure  # Start fresh
+hue setup  # Shows auth status
+hue configure --reconfigure  # Start fresh
 ```
 
 **Stale data?**
 ```bash
-uv run python hue_backup.py reload  # Force cache refresh
+hue reload  # Force cache refresh
 ```
 
 **1Password Environment not loading?**
