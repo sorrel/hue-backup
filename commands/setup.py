@@ -276,7 +276,7 @@ def help_command():
 
     # Footer
     click.secho("📖 For detailed help on any command:", fg='cyan')
-    click.echo(f"  uv run python hue_backup.py {click.style('<command> -h', fg='white', bold=True)}")
+    click.echo(f"  hue {click.style('<command> -h', fg='white', bold=True)}")
     click.echo()
 
 
@@ -445,7 +445,7 @@ def setup_command():
         click.secho("⚠ No authentication configured", fg='yellow', bold=True)
         click.echo()
         click.echo("Run this command to set up authentication:")
-        click.echo(click.style("  uv run python hue_backup.py configure", fg='green', bold=True))
+        click.echo(click.style("  uv run hue configure", fg='green', bold=True))
         click.echo()
         return
 
@@ -471,6 +471,6 @@ def setup_command():
         click.secho("✗ Connection failed", fg='red', bold=True)
         click.echo()
         click.echo("Try reconfiguring:")
-        click.echo(click.style("  uv run python hue_backup.py configure --reconfigure", fg='green', bold=True))
+        click.echo(click.style("  uv run hue configure --reconfigure", fg='green', bold=True))
 
     click.echo()

@@ -20,9 +20,9 @@ def scene_details_command(room: str, auto_reload: bool):
 
     \b
     Examples:
-      uv run python hue_backup.py scene-details              # All scenes
-      uv run python hue_backup.py scene-details -r lounge    # Lounge scenes only
-      uv run python hue_backup.py scene-details --no-auto-reload  # Don't auto-reload
+      hue scene-details              # All scenes
+      hue scene-details -r lounge    # Lounge scenes only
+      hue scene-details --no-auto-reload  # Don't auto-reload
     """
     cache_controller = get_cache_controller(auto_reload)
     if not cache_controller:

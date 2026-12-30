@@ -27,15 +27,15 @@ def duplicate_scene_command(source_scene, new_name, turn_on, turn_off, brightnes
     \b
     Examples:
       # Duplicate with one light turned off
-      uv run python hue_backup.py duplicate-scene "Orange only" "Orange no lamp" \\
+      hue duplicate-scene "Orange only" "Orange no lamp" \\
         --turn-off "Lamp lounge"
 
       # Duplicate with multiple modifications
-      uv run python hue_backup.py duplicate-scene "Reading" "Reading dimmed" \\
+      hue duplicate-scene "Reading" "Reading dimmed" \\
         --turn-off "Back lights" --brightness "Lamp lounge=50%"
 
       # Remove a light entirely from the scene
-      uv run python hue_backup.py duplicate-scene "Relax" "Relax minimal" \\
+      hue duplicate-scene "Relax" "Relax minimal" \\
         --remove-light "Christmas tree sparkly"
     """
     controller = HueController(use_cache=True)
@@ -293,7 +293,7 @@ def duplicate_scene_command(source_scene, new_name, turn_on, turn_off, brightnes
         click.echo(f"  ID: {new_scene_id}")
         click.echo(f"  Name: {new_name}")
         click.echo(f"\nYou can now use this scene in button programming:")
-        click.secho(f'  uv run python hue_backup.py program-button "Switch Name" 1 --scenes "Scene1,{new_name},Scene3"', fg='cyan')
+        click.secho(f'  hue program-button "Switch Name" 1 --scenes "Scene1,{new_name},Scene3"', fg='cyan')
     else:
         click.secho(f"\n✗ Failed to create scene", fg='red', bold=True)
 
@@ -319,13 +319,13 @@ def modify_scenes_command(room, remove_light, turn_on, turn_off, brightness, yes
     \b
     Examples:
       # Turn off lava lamp in all Living Room scenes
-      uv run python hue_backup.py modify-scenes -r "Living" --remove-light "Lava Lamp" -y
+      hue modify-scenes -r "Living" --remove-light "Lava Lamp" -y
 
       # Turn off Christmas lights in all scenes
-      uv run python hue_backup.py modify-scenes -r "Living" --turn-off "Sparkly" -y
+      hue modify-scenes -r "Living" --turn-off "Sparkly" -y
 
       # Multiple modifications at once
-      uv run python hue_backup.py modify-scenes -r "Bedroom" \\
+      hue modify-scenes -r "Bedroom" \\
         --remove-light "Old lamp" --turn-on "New lamp" --brightness "New lamp=80%" -y
     """
     controller = HueController(use_cache=True)

@@ -23,24 +23,21 @@ This is a live home automation system. Unexpected changes can be disruptive.
 
 ## Running Commands
 
-Always use `uv` for running this project:
+The command is `hue`, defined in `[project.scripts]`:
 
 ```bash
-# Run the CLI (automatically handles dependencies)
-uv run python hue_backup.py <command>
+hue <command>
 
 # Examples:
-uv run python hue_backup.py setup
-uv run python hue_backup.py button-data
-uv run python hue_backup.py monitor
+hue setup
+hue button-data
+hue monitor
 
 # Install dependencies if needed
 uv sync
 ```
 
-Using `uv run python hue_backup.py` ensures all dependencies are up to date without requiring a separate install step.
-
-**Alternative short command:** After running `uv pip install -e .` once, you can use `uv run hue <command>`, but this is optional. The direct execution method above is preferred.
+`hue` on its own is a shell function that works from any folder; `install-completion` adds one to the shell's config file. Where the function is not loaded (scripts, CI, a fresh clone), use `uv run hue <command>` from the project folder. Neither needs `sudo`.
 
 ## Architecture
 
@@ -68,10 +65,10 @@ Using `uv run python hue_backup.py` ensures all dependencies are up to date with
 - **Project cache:** `./cache/hue_data.json` (button mappings, bridge data cache) - gitignored, project-specific
 
 **First-time setup:**
-1. Run `uv run python hue_backup.py configure` to create credentials
+1. Run `hue configure` to create credentials
 2. Add credentials to 1Password Environment
 3. Mount .env file destination to project directory
-4. Run `uv run python hue_backup.py setup` to test connection
+4. Run `hue setup` to test connection
 
 ### API v2 Structure
 
@@ -303,35 +300,35 @@ Use `decode_button_event(event_code)` to convert numeric codes to human-readable
 
 Always backup first:
 ```bash
-uv run python hue_backup.py save-room "Room Name"
+hue save-room "Room Name"
 ```
 
 Programme buttons with `program-button`:
 ```bash
 # Scene cycle on button 1
-uv run python hue_backup.py program-button "Office dimmer" 1 --scenes "Read,Concentrate,Relax" -y
+hue program-button "Office dimmer" 1 --scenes "Read,Concentrate,Relax" -y
 
 # Time-based schedule on button 1 (custom slots)
-uv run python hue_backup.py program-button "Office dimmer" 1 --time-based \
+hue program-button "Office dimmer" 1 --time-based \
   --slot 07:00="Energise" --slot 20:00="Relax" --slot 23:00="Nightlight" -y
 
 # Time-based schedule with default (07:00=Energise, 10:00=Concentrate, 17:00=Read, 20:00=Relax, 23:00=Nightlight)
-uv run python hue_backup.py program-button "Office dimmer" 1 --time-based -y
+hue program-button "Office dimmer" 1 --time-based -y
 
 # Single scene on button 4
-uv run python hue_backup.py program-button "Office dimmer" 4 --scene "Relax" -y
+hue program-button "Office dimmer" 4 --scene "Relax" -y
 
 # Dim buttons (default - controls switch's room)
 # Action is auto-detected for buttons 2 and 3
-uv run python hue_backup.py program-button "Office dimmer" 2 -y
-uv run python hue_backup.py program-button "Office dimmer" 3 -y
+hue program-button "Office dimmer" 2 -y
+hue program-button "Office dimmer" 3 -y
 
 # Dim buttons with zone/room control (changes which lights they control)
-uv run python hue_backup.py program-button "Office dimmer" 2 --where "Upstairs" -y
-uv run python hue_backup.py program-button "Office dimmer" 3 --where "Upstairs" -y
+hue program-button "Office dimmer" 2 --where "Upstairs" -y
+hue program-button "Office dimmer" 3 --where "Upstairs" -y
 
 # Long press action
-uv run python hue_backup.py program-button "Office dimmer" 1 \
+hue program-button "Office dimmer" 1 \
   --scenes "Scene1,Scene2" --long-press "All Off" -y
 ```
 
@@ -355,7 +352,7 @@ The `--where` parameter (for dim buttons only):
 
 Restore original configuration:
 ```bash
-uv run python hue_backup.py restore-room "cache/saved-rooms/YYYY-MM-DD_HH-MM_RoomName.json" -y
+hue restore-room "cache/saved-rooms/YYYY-MM-DD_HH-MM_RoomName.json" -y
 ```
 
 **Terminal output alignment (CRITICAL):**

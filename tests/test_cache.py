@@ -13,6 +13,7 @@ from core.cache import (
     ensure_fresh_cache,
     get_cache_info
 )
+from core.controller import HueController
 
 
 @pytest.fixture
@@ -95,6 +96,51 @@ class TestReloadCache:
         result = reload_cache(mock_controller)
 
         assert result is False
+        mock_save.assert_not_called()
+
+
+class TestReloadFetchesFromBridge:
+    """Reloading a cache-enabled controller must not hand back the old cache."""
+
+    @staticmethod
+    def _controller(battery_level):
+        """A real cache-enabled controller with a faked bridge connection."""
+        old = {
+            'last_updated': '2026-01-01T00:00:00',
+            'devices': [{'id': 'device1'}],
+            'device_power': [{'id': 'power1', 'power_state': {'battery_level': 1}}],
+        }
+        with patch('core.controller.load_config',
+                   return_value={'button_mappings': {'a': 'b'}, 'cache': old}):
+            controller = HueController(use_cache=True)
+        controller.api_token = 'test-token-123'
+        live = {
+            '/resource/device': [{'id': 'device1'}],
+            '/resource/device_power': [
+                {'id': 'power1', 'power_state': {'battery_level': battery_level}}],
+        }
+        controller._request = MagicMock(
+            side_effect=lambda method, endpoint, data=None: live.get(endpoint, []))
+        return controller, old
+
+    @patch('core.cache.save_config')
+    def test_new_battery_level_replaces_cached_one(self, mock_save):
+        controller, _ = self._controller(battery_level=100)
+
+        assert reload_cache(controller) is True
+
+        power = controller.config['cache']['device_power'][0]['power_state']
+        assert power['battery_level'] == 100
+        assert controller.config['button_mappings'] == {'a': 'b'}
+
+    @patch('core.cache.save_config')
+    def test_failed_reload_keeps_old_cache(self, mock_save):
+        controller, old = self._controller(battery_level=100)
+        controller._request = MagicMock(return_value=None)
+
+        assert reload_cache(controller) is False
+
+        assert controller.config['cache'] == old
         mock_save.assert_not_called()
 
 
@@ -345,7 +391,7 @@ class TestDevicePowerCaching:
         mock_controller.get_lights.return_value = []
         mock_controller.get_rooms.return_value = []
         mock_controller.get_scenes.return_value = []
-        mock_controller.get_devices.return_value = []
+        mock_controller.get_devices.return_value = [{'id': 'device1'}]
         mock_controller.get_buttons.return_value = []
         mock_controller.get_behaviour_instances.return_value = []
         mock_controller.get_device_power.return_value = [
@@ -381,7 +427,7 @@ class TestDevicePowerCaching:
         mock_controller.get_lights.return_value = []
         mock_controller.get_rooms.return_value = []
         mock_controller.get_scenes.return_value = []
-        mock_controller.get_devices.return_value = []
+        mock_controller.get_devices.return_value = [{'id': 'device1'}]
         mock_controller.get_buttons.return_value = []
         mock_controller.get_behaviour_instances.return_value = []
         mock_controller.get_device_power.return_value = [

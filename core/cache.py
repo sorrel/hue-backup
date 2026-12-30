@@ -29,9 +29,10 @@ def reload_cache(controller: 'HueController') -> bool:
 
     click.echo("Fetching data from Hue Bridge...")
 
-    # Delete persistent cache file to ensure completely fresh fetch
-    if CONFIG_FILE.exists():
-        CONFIG_FILE.unlink()
+    # Set the loaded cache aside: a cache-enabled controller's getters read it
+    # before asking the bridge, so leaving it in place would save the old data
+    # again under a new timestamp. It goes back if the reload fails.
+    previous_cache = controller.config.pop('cache', None)
 
     # Clear memory caches to force fresh fetches
     controller._lights_cache = None
@@ -53,6 +54,11 @@ def reload_cache(controller: 'HueController') -> bool:
         buttons = controller.get_buttons()
         behaviours = controller.get_behaviour_instances()
         device_power = controller.get_device_power()
+
+        # The bridge always lists itself as a device, so none means the
+        # requests failed (the getters turn a failed request into []).
+        if not devices:
+            raise RuntimeError("the bridge returned no devices")
 
         # Save to persistent cache
         controller.config['cache'] = {
@@ -82,6 +88,8 @@ def reload_cache(controller: 'HueController') -> bool:
         return True
 
     except Exception as e:
+        if previous_cache is not None:
+            controller.config['cache'] = previous_cache
         click.echo(f"Error reloading cache: {e}")
         return False
 
