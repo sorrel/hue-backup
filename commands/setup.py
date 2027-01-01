@@ -187,6 +187,8 @@ def help_command():
             commands=[
                 ("switch-status", "View switches with battery level/state, mappings"),
                 ("switch-status -t", "View switches in table format"),
+                ("battery-history", "When switches got new batteries, and how long they lasted"),
+                ("battery-replaced <switch>", "Record new batteries in a switch"),
                 ("switches", "View switches with model info organised by room"),
                 ("switches -r <room>", "View switches filtered by room"),
                 ("plugs", "View smart plugs with status and model info"),

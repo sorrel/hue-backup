@@ -15,6 +15,7 @@ __all__ = ['HueController']
 
 # Import commands from command modules
 from commands.setup import ColouredGroup, help_command, setup_command, configure_command
+from commands.battery import battery_history_command, battery_replaced_command
 from commands.cache import reload_command, cache_info_command
 from commands.room import save_room_command, diff_room_command, restore_room_command
 from commands.inspection import (
@@ -144,6 +145,8 @@ _hue_commands() {{
         'debug-buttons:Debug - show raw button configuration data'
         'button-data:Show programmed wall controls (dimmers and dials)'
         'switch-status:Display switch status with CLI mappings'
+        'battery-history:Show when switches got new batteries and how long they lasted'
+        'battery-replaced:Record new batteries in a switch'
         'switch-info:Get detailed information about switches'
         'plugs:Display smart plug status (on/off by room)'
         'lights:Display light bulbs and fixtures (on/off by room)'
@@ -198,7 +201,7 @@ compdef _hue hue
     COMPREPLY=()
     cur="${COMP_WORDS[COMP_CWORD]}"
     prev="${COMP_WORDS[COMP_CWORD-1]}"
-    commands="help setup configure reload cache-info save-room diff-room restore-room scene-details status groups scenes switches debug-buttons button-data switch-status switch-info plugs lights other all power brightness colour activate-scene auto-dynamic map mappings discover monitor program-button modify-scenes install-completion show-completion"
+    commands="help setup configure reload cache-info save-room diff-room restore-room scene-details status groups scenes switches debug-buttons button-data switch-status battery-history battery-replaced switch-info plugs lights other all power brightness colour activate-scene auto-dynamic map mappings discover monitor program-button modify-scenes install-completion show-completion"
 
     if [[ ${COMP_CWORD} == 1 ]]; then
         COMPREPLY=( $(compgen -W "${commands}" -- ${cur}) )
@@ -341,6 +344,10 @@ cli.add_command(plugs_command, name='plugs')
 cli.add_command(lights_command, name='lights')
 cli.add_command(other_command, name='other')
 cli.add_command(all_devices_command, name='all')
+
+# Register battery commands
+cli.add_command(battery_history_command, name='battery-history')
+cli.add_command(battery_replaced_command, name='battery-replaced')
 
 # Register control commands
 cli.add_command(power_command, name='power')

@@ -54,6 +54,7 @@ uv run hue program-button "<switch name>" 1 --scenes "Read,Relax"
 button-data              # What's programmed into all wall controls (PRIMARY)
 button-data -r "Living"  # Filter by room
 switch-status            # All switches with battery, last event, mappings
+battery-history          # When switches got new batteries, and how long they lasted
 plugs                    # Smart plugs with status and model info (table view)
 plugs -r "Living"        # Filter plugs by room
 lights                   # Light bulbs/fixtures with status and model info (table view)
@@ -339,6 +340,21 @@ Battery data is:
 - **Cached** during `reload` for offline inspection
 - **Not compared** in room diffs (ephemeral data)
 - **Shown in:** `switch-status`, `switch-info`, and table formats
+
+### Battery History
+
+```bash
+hue battery-replaced lounge                            # New batteries today
+hue battery-replaced dining office --date 2026-12-31   # Several switches, on a past date
+hue battery-replaced lounge --make Duracell            # With the make
+hue battery-replaced sparkles --before 2026-01-01      # Already in; exact date unknown
+hue battery-history                                    # Current and past sets
+```
+
+Names can be rough. Each `reload` also saves any battery level that has changed,
+and suggests `battery-replaced` if one jumps up; it never records a change itself.
+The history is in `stored_data/battery_history.json` (git-ignored), with the
+previous version beside it as `.bak`. It can't be rebuilt from the bridge, so back it up.
 ```
 
 ## Troubleshooting
