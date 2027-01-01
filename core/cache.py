@@ -8,6 +8,7 @@ from datetime import datetime, timedelta
 from typing import TYPE_CHECKING
 import click
 
+from core.battery_history import record_levels
 from core.config import save_config, CONFIG_FILE
 
 if TYPE_CHECKING:
@@ -85,6 +86,8 @@ def reload_cache(controller: 'HueController') -> bool:
         click.echo(f"✓ Cached {len(device_power)} device power resources")
         click.echo(f"\nCache saved to {CONFIG_FILE}")
 
+        _save_battery_levels(devices, device_power)
+
         return True
 
     except Exception as e:
@@ -92,6 +95,23 @@ def reload_cache(controller: 'HueController') -> bool:
             controller.config['cache'] = previous_cache
         click.echo(f"Error reloading cache: {e}")
         return False
+
+
+def _save_battery_levels(devices: list[dict], device_power: list[dict]) -> None:
+    """Add the switches' battery levels to the battery history.
+
+    The cache is already saved by now, so a problem here is only reported.
+    """
+    try:
+        jumps = record_levels(devices, device_power, datetime.now().date())
+    except (click.ClickException, OSError) as e:
+        message = e.message if isinstance(e, click.ClickException) else e
+        click.secho(f"\nBattery levels not saved: {message}", fg='yellow')
+        return
+    for name, old, new in jumps:
+        click.secho(f"\n{name}'s battery went from {old}% to {new}%. New batteries? Record them with:",
+                    fg='yellow')
+        click.echo(f'  hue battery-replaced "{name}"')
 
 
 def is_cache_stale(controller: 'HueController', max_age_hours: int = 24) -> bool:

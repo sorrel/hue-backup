@@ -43,6 +43,9 @@ wheels/
 # .nosync suffix prevents iCloud from syncing this directory
 cache.nosync/
 
+# Battery history (personal data, can't be rebuilt from the bridge)
+stored_data/
+
 # Saved room backups (personal data, synced via iCloud but not git)
 saved-rooms/
 

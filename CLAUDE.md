@@ -153,6 +153,8 @@ Built with Click using custom `ColouredGroup` class for coloured help output.
 
 - `button-data [-r <room>]`: **PRIMARY COMMAND** - Shows what's programmed into all wall controls (dimmers and dials) with room assignments. Filter by room name or device name with `-r`. Shows button mappings (scene cycles, time-based scenes, single scenes, long press, hold/repeat actions). Handles both old format (button1/button2) and new format (buttons dict).
 - `switch-status [-t]`: Shows all switches with battery, last event, and CLI-configured mappings (box or table format)
+- `battery-replaced SWITCH... [--date D | --before D] [--make TEXT]`: Record new batteries in one or more switches (rough names). Writes only the local battery history, never the bridge. `--before` is for a set whose date isn't known; its age is then a minimum (`≥`).
+- `battery-history`: Each switch's current set (fitted, age, level, make) and every past set with how long it lasted.
 - `plugs [-r <room>]`: Shows all smart plugs organised by room with on/off status and model information in table format. Filter by room with `-r`. Summary includes model breakdown (e.g., LOM009: 10 plugs, LOM003: 1 plug).
 - `lights [-r <room>]`: Shows all light bulbs and fixtures (excludes smart plugs) organised by room with on/off status, model ID, and product type in table format. Filter by room with `-r`. Summary includes model breakdown (e.g., LCT015: 3 lights, LWA001: 2 lights). Shows bulbs, spots, candles, strips, filament bulbs, etc.
 - `other [-r <room>]`: Shows other devices that aren't switches, plugs, or lights (doorbell cameras, chimes, Hue Bridge, etc.) organised by room with model ID and product type in table format. Filter by room with `-r`. Summary includes model breakdown.
@@ -236,6 +238,7 @@ This keeps main clean and allows for proper code review before merging.
 - `core/controller.py` - HueController class for API interaction
 - `core/cache.py` - Cache management functions
 - `core/config.py` - Configuration management
+- `core/battery_history.py` - Battery history: changes, levels over time, safe saving
 
 **Data Models:**
 - `models/room.py` - Room operations: save/diff/restore
@@ -248,6 +251,7 @@ This keeps main clean and allows for proper code review before merging.
 - `commands/setup.py` - Setup, configure, help, and ColouredGroup class
 - `commands/cache.py` - Cache management commands
 - `commands/room.py` - Room backup/diff commands
+- `commands/battery.py` - `battery-replaced` and `battery-history`
 - `commands/scene_management.py` - Scene duplication and bulk modification (duplicate-scene, modify-scenes)
 - `commands/zone_programming.py` - Zone-specific switch programming (program-zone-switch)
 - `commands/inspection/` - Inspection commands (modular structure):
@@ -264,6 +268,7 @@ This keeps main clean and allows for proper code review before merging.
 - `.env` - User authentication (1Password mounted, HUE_BRIDGE_IP and HUE_API_TOKEN)
 - `cache/hue_data.json` - Cached bridge data (lights, rooms, scenes, devices, buttons, behaviours)
 - `cache/saved-rooms/` - Timestamped room backup files
+- `stored_data/battery_history.json` - Battery history (gitignored). Can't be rebuilt from the bridge: a damaged file must stop the command, never be read as empty
 
 **Tests:**
 - `tests/test_structure.py` - Structure validation
@@ -275,7 +280,8 @@ This keeps main clean and allows for proper code review before merging.
 - `tests/test_button_config.py` - Button configuration helper tests
 - `tests/test_tls.py` - Bridge CA pinning and certificate identity tests
 - `tests/test_auth_env.py` - Bounded `.env` read (1Password FIFO)
-- Total: 166 tests, all passing
+- `tests/test_battery_history.py` - Battery history (an autouse fixture keeps every test off the real file)
+- Total: 221 tests, all passing
 
 ### Common Patterns
 
@@ -368,7 +374,7 @@ When formatting terminal output with columns or boxes:
 
 **Automated Tests:**
 
-- 166 tests across 9 test files (all passing)
+- 221 tests (all passing)
 - Run with: `uv run python -m pytest -v`
 - While developing, run the quick core, `uv run pytest -m "not slow"`. A test
   taking a second or more carries `@pytest.mark.slow`; run the full suite before
@@ -489,6 +495,14 @@ def update_behaviour_instance(self, instance_id: str, config: dict) -> bool:
 - Predictable - we know exactly what's in the cache
 
 **For external changes** (someone uses the Hue app), run `reload` to sync up - same as Terraform's `terraform refresh`.
+
+### Battery History
+
+`reload_cache()` also saves changed switch battery levels to the battery history.
+Only `battery-replaced` records a change of batteries; **never infer one from the
+level** (a barely used switch read 100% after more than a year). A rise of 30
+points or more only prints a suggestion (levels wobble: 82% to 94% in five minutes). Design:
+`docs/superpowers/specs/2027-01-01-battery-history-design.md`.
 
 ### Alternative Approaches (Not Implemented)
 
